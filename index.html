@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#171614">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>HEIC to JPG in Your Browser — Private Batch Converter</title>
+  <meta name="description" content="Convert HEIC to JPG entirely in your browser. Batch convert iPhone photos, strip EXIF/GPS metadata, compare results, and download a ZIP. No uploads or sign-up.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="HEIC to JPG in Your Browser — Private Batch Converter">
+  <meta property="og:description" content="Local HEIC conversion with batch output, quality control, EXIF/GPS removal, comparison, and ZIP download. Photos never leave your browser.">
+  <meta property="og:url" content="https://toolshelfai.com/heic-to-jpg/">
+  <meta property="og:image" content="https://toolshelfai.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./base.css">
+  <link rel="stylesheet" href="./converter.css">
+</head>
+<body data-page-category="image-tools">
+  <a class="skip-link" href="#converter">Skip to converter</a>
+
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="./" aria-label="HEIC Local home">
+        <span class="brand-mark" aria-hidden="true">H</span>
+        <span class="brand-copy">
+          <strong>HEIC Local</strong>
+          <span>Browser-only image tools</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#how-it-works">How it works</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#compatibility">Compatibility</a>
+      </nav>
+      <div class="header-actions">
+        <a class="text-link" href="https://github.com/dv-susan/heic-to-jpg-browser">GitHub</a>
+        <a class="button button-ink button-small" href="https://toolshelfai.com/heic-to-jpg/">Live demo</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div data-heic-app data-format="jpg" data-mime="image/jpeg" data-ext="jpg" data-lossless="false">
+      <section class="heic-hero" aria-labelledby="page-title">
+        <div class="container">
+          <div class="heic-hero-grid">
+            <div class="heic-hero-copy">
+              <p class="kicker">Private browser converter · No upload</p>
+              <h1 id="page-title">HEIC to JPG. Nothing leaves your tab.</h1>
+              <p class="hero-deck">Drop iPhone HEIC or HEIF photos and get share-ready JPGs in seconds. The decoder runs with WebAssembly in this browser, so your original photos are never uploaded.</p>
+              <div class="heic-privacy-row" aria-label="Privacy and features">
+                <span class="heic-privacy-pill">Runs on your device</span>
+                <span class="heic-privacy-pill">EXIF/GPS stripped</span>
+                <span class="heic-privacy-pill">Batch + ZIP</span>
+                <span class="heic-privacy-pill">No sign-up</span>
+              </div>
+              <ul class="heic-hero-points">
+                <li>Choose a whole batch of HEIC or HEIF files at once.</li>
+                <li>Pick JPG quality and compare the decoded original with the final output.</li>
+                <li>Download individual JPGs or the finished batch as one ZIP.</li>
+              </ul>
+              <div class="hero-chips" aria-label="On this page">
+                <a class="chip" href="#converter">Convert files</a>
+                <a class="chip" href="#privacy">Metadata removal</a>
+                <a class="chip" href="#compatibility">Device support</a>
+              </div>
+            </div>
+
+            <div class="heic-app-card" id="converter">
+              <div class="heic-app-head">
+                <div><p class="kicker">JPG converter</p><h2>Drop HEIC photos</h2></div>
+                <span class="heic-local-chip">On-device</span>
+              </div>
+              <div class="heic-format-switch" aria-label="Choose output format">
+                <a href="https://toolshelfai.com/heic-to-jpg/" aria-current="page">JPG</a><a href="https://toolshelfai.com/heic-to-png/">PNG</a><a href="https://toolshelfai.com/heic-to-webp/">WebP</a>
+              </div>
+              <div class="heic-dropzone" data-heic-dropzone role="button" tabindex="0" aria-label="Choose HEIC or HEIF files">
+                <input id="heic-file-input" type="file" accept=".heic,.heif,image/heic,image/heif,image/heic-sequence,image/heif-sequence" multiple data-heic-input>
+                <div class="heic-drop-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"></path><path d="m7 9 5-5 5 5"></path><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"></path></svg>
+                </div>
+                <strong>Drop HEIC or HEIF files here</strong>
+                <span>or <u>choose files</u> from your device</span>
+                <small>Batch-friendly · Up to 200 MB per file</small>
+              </div>
+              <noscript><p class="heic-lossless-note">This converter needs JavaScript. Enable it to decode HEIC files locally; no photo is uploaded.</p></noscript>
+              <label class="heic-quality">
+                <span class="heic-quality-top"><span>JPG quality</span><output data-heic-quality-value>85%</output></span>
+                <input type="range" min="60" max="100" value="85" step="1" data-heic-quality aria-label="JPG output quality">
+                <span class="heic-quality-hint">85% is a good balance for sharing. Use 95% for detailed images or prints.</span>
+              </label>
+              <div class="heic-meta-note">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.4 2.9 8.4 7 10 4.1-1.6 7-5.6 7-10V6l-7-3Z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                <span>EXIF, GPS, camera serial, orientation, and original timestamps are stripped during conversion. Your original files are never modified.</span>
+              </div>
+              <p class="heic-status" role="status" aria-live="polite" data-heic-status>No files selected. Your photos stay in this browser tab.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="heic-results-section" data-heic-results hidden aria-label="Conversion results">
+        <div class="container">
+          <div class="heic-results-card">
+            <div class="heic-results-head">
+              <div><p class="kicker">Batch results</p><h2>Your converted photos.</h2><p data-heic-summary></p></div>
+              <div class="heic-result-actions">
+                <button class="heic-button-ghost" type="button" data-heic-reconvert>Re-convert all</button>
+                <button class="button button-accent" type="button" data-heic-download-all disabled>Download ZIP</button>
+                <button class="heic-button-ghost" type="button" data-heic-clear>Clear</button>
+              </div>
+            </div>
+            <div class="heic-file-list" data-heic-list></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="heic-compare-section" data-heic-compare hidden aria-labelledby="compare-title">
+        <div class="container">
+          <div class="heic-compare-card">
+            <div class="heic-compare-copy">
+              <p class="kicker">Before / after</p>
+              <h2 id="compare-title">Check the result before you download.</h2>
+              <p>Drag the slider to compare the locally decoded HEIC preview with the final JPG output. No pixels leave this tab.</p>
+              <p class="heic-compare-name" data-heic-compare-name></p>
+              <dl class="heic-compare-stats" data-heic-compare-stats></dl>
+            </div>
+            <div class="heic-compare-stage" data-heic-compare-stage>
+              <img class="heic-compare-before" data-heic-compare-before alt="Decoded HEIC preview">
+              <img class="heic-compare-after" data-heic-compare-after alt="Converted JPG output">
+              <span class="heic-compare-label before">HEIC</span>
+              <span class="heic-compare-label after">JPG</span>
+              <span class="heic-compare-line" aria-hidden="true"></span>
+              <input type="range" min="0" max="100" value="50" step="1" data-heic-compare-split aria-label="Drag to compare before and after">
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="heic-content" id="how-it-works" aria-labelledby="why-title">
+      <div class="container">
+        <div class="section-head">
+          <div><p class="kicker">Private by architecture</p><h2 id="why-title">The conversion is simple. The privacy difference is not.</h2></div>
+          <p>Most HEIC converters upload a private photo before they can help. This page gives the decoder to your browser instead.</p>
+        </div>
+        <div class="heic-feature-grid">
+          <article class="heic-feature">
+            <div class="heic-feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.4 2.9 8.4 7 10 4.1-1.6 7-5.6 7-10V6l-7-3Z"></path><path d="m9 12 2 2 4-4"></path></svg></div>
+            <h3>No upload path</h3>
+            <p>The HEIC decoder and JPG encoder run inside this tab. Photo bytes never become a request body, and the Content Security Policy blocks outbound connections. The only conversion-time download is this repository's static decoder module.</p>
+          </article>
+          <article class="heic-feature">
+            <div class="heic-feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"></path><path d="M18 15v6M15 18h6"></path></svg></div>
+            <h3>Batch without an account</h3>
+            <p>Drop a camera roll, review each output, then download one file or the finished batch as a ZIP. Files are processed one at a time to reduce memory pressure.</p>
+          </article>
+          <article class="heic-feature">
+            <div class="heic-feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2"></rect><path d="m9 13 2 2 4-4"></path></svg></div>
+            <h3>Metadata removed, not hidden</h3>
+            <p>The output is drawn to a fresh canvas and re-encoded. EXIF, GPS, camera serials, and original timestamps are not copied into the new JPG.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="heic-content" id="privacy" aria-labelledby="privacy-title">
+      <div class="container">
+        <div class="section-head">
+          <div><p class="kicker">Privacy details</p><h2 id="privacy-title">What happens to your photo, step by step.</h2></div>
+          <p>The original HEIC stays on your device. The page reads it, decodes it in memory, and creates a new file for you to download.</p>
+        </div>
+        <div class="heic-callout">
+          <div class="heic-callout-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.4 2.9 8.4 7 10 4.1-1.6 7-5.6 7-10V6l-7-3Z"></path><path d="m9 12 2 2 4-4"></path></svg></div>
+          <div><h3>Local decode → fresh canvas → JPG encode</h3><p>Your file is decoded by the bundled HEIC library, painted onto a new canvas, and encoded as JPG. The new file contains only the visible pixels and the encoding settings, so hidden metadata is not carried over. Nothing is uploaded, and the original file is not changed.</p></div>
+        </div>
+        <div class="heic-callout privacy-callout-secondary">
+          <div class="heic-callout-icon secondary-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v10H4z"></path><path d="M8 7V4h8v3M8 11h8M8 14h4"></path></svg></div>
+          <div><h3>Comparing FreeConvert, Adobe Express, or iLoveIMG?</h3><p>The practical difference is where the file goes. Upload-and-process services receive a server-side copy of the photo. This converter sends the decoder to your browser instead. Check every vendor's current privacy terms before uploading sensitive images anywhere.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="heic-content" id="compatibility" aria-labelledby="compatibility-title">
+      <div class="container">
+        <div class="section-head">
+          <div><p class="kicker">Device notes</p><h2 id="compatibility-title">Built for the files an iPhone actually produces.</h2></div>
+          <p>Most iPhone photos work directly. HEIF variants, damaged files, and memory limits are the usual reasons a file can fail.</p>
+        </div>
+        <div class="heic-device-grid">
+          <article class="heic-device"><h3>iPhone and iPad</h3><p>Choose several photos from Files or drag them from the Photos app where the browser allows it. A Live Photo is converted as a still image; the motion clip is not included.</p></article>
+          <article class="heic-device"><h3>macOS and Windows</h3><p>Drag files from Finder or Explorer into the drop zone. The converter supports files up to 200 MB each and works best in a current version of Chrome, Edge, Firefox, or Safari.</p></article>
+          <article class="heic-device"><h3>HDR, bursts, and variants</h3><p>The output is a standard 8-bit JPG. Extended-range HDR is tone-mapped, burst sequences are not reconstructed, and uncommon or damaged HEIF containers may fail to decode.</p></article>
+          <article class="heic-device"><h3>When a file fails</h3><p>Try opening it on the originating device first. If it opens there, update your browser and retry one file at a time. A file that is already damaged cannot be repaired by this converter.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing-section" aria-labelledby="closing-title">
+      <div class="container closing-card">
+        <div>
+          <p class="kicker">Open source · MIT</p>
+          <h2 id="closing-title">Inspect the code or use the hosted version.</h2>
+          <p>The repository contains only the static converter, vendor licenses, README, and screenshots. There is no API, database, authentication, or background service.</p>
+        </div>
+        <div class="closing-actions">
+          <a class="button button-accent" href="https://toolshelfai.com/heic-to-jpg/">Open live demo</a>
+          <a class="button button-ghost" href="https://github.com/dv-susan/heic-to-jpg-browser">View on GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>HEIC Local</strong> runs conversion locally in your browser. Your photos are not uploaded by this page.</p>
+      <p><a href="https://github.com/dv-susan/heic-to-jpg-browser">Source</a> · <a href="https://github.com/dv-susan/heic-to-jpg-browser/blob/main/LICENSE">MIT</a> · <a href="https://toolshelfai.com/heic-to-jpg/">Live demo</a></p>
+    </div>
+  </footer>
+
+  <script src="./vendor/fflate.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
