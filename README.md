@@ -124,6 +124,9 @@ See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and the license files in
 
 ## Feedback
 
+Join the public [compatibility feedback thread](https://github.com/dv-susan/heic-to-jpg-browser/discussions/1),
+or open an issue for a reproducible bug.
+
 Please open an issue with:
 
 - browser and version,
